@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="St. John Lutheran Church - Building strong friends, families, and faith in Mansfield, Texas since 1989.">
+    <title>St. John Lutheran Church | You Belong Here</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tiempos+Headline:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========== CSS CUSTOM PROPERTIES - LUTHERAN PALETTE ========== */
+        :root {
+            /* Primary Lutheran Colors */
+            --lutheran-blue: #4A5568;      /* Advent blue - hope, watching, proclamation */
+            --reformation-white: #FAFAF9;  /* Purity, resurrection, feast days */
+            --growth-green: #68A063;       /* Ordinary Time - spiritual growth, life */
+            --pentecost-red: #C53030;      /* Holy Spirit, fire, urgent call */
+            --feast-gold: #D69E2E;         /* Celebrations, "queen of feasts" */
+            
+            /* Supporting Neutrals */
+            --text-dark: #2D3748;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --border: #E2E8F0;
+            --shadow: 0 10px 30px rgba(74, 85, 104, 0.15);
+            
+            /* Derived Colors */
+            --primary: var(--lutheran-blue);
+            --accent: var(--pentecost-red);
+            --secondary: var(--growth-green);
+            --neutral: var(--reformation-white);
+            
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--neutral);
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--lutheran-blue);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(74, 85, 104, 0.2);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--reformation-white);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--reformation-white);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--feast-gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--feast-gold);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--pentecost-red);
+            color: var(--reformation-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            background: #9B2C2C; /* Darker red */
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(197, 48, 48, 0.3);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--reformation-white);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(74, 85, 104, 0.85), rgba(74, 85, 104, 0.9)), 
+                        url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1920&h=1080&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--reformation-white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Tiempos Headline', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--pentecost-red);
+            color: var(--reformation-white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: #9B2C2C;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(197, 48, 48, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--reformation-white);
+            border: 2px solid var(--feast-gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--feast-gold);
+            color: var(--lutheran-blue);
+        }
+
+        /* ========== CORE PATHS SECTION ========== */
+        .core-paths {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--reformation-white);
+        }
+
+        .section-title {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--lutheran-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .path-card {
+            background: var(--reformation-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+
+        .path-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(74, 85, 104, 0.2);
+            border-left: 4px solid var(--growth-green);
+        }
+
+        .path-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .path-content {
+            padding: 2rem;
+        }
+
+        .path-icon {
+            font-size: 2rem;
+            color: var(--lutheran-blue);
+            margin-bottom: 1rem;
+        }
+
+        .path-title {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--lutheran-blue);
+        }
+
+        .path-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .path-link {
+            color: var(--pentecost-red);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .path-link:hover {
+            gap: 1rem;
+            color: #9B2C2C;
+        }
+
+        /* ========== CURRENT SERIES ========== */
+        .current-series {
+            background: var(--lutheran-blue);
+            color: var(--reformation-white);
+            padding: 6rem 2rem;
+        }
+
+        .series-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .series-content h2 {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .series-content p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .series-content .btn-primary {
+            background: var(--feast-gold);
+            color: var(--lutheran-blue);
+        }
+
+        .series-content .btn-primary:hover {
+            background: #B7791F;
+            color: var(--lutheran-blue);
+        }
+
+        .series-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .series-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            padding: 6rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--reformation-white);
+        }
+
+        .testimonial-carousel {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial.active {
+            display: block;
+        }
+
+        .testimonial-text {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--lutheran-blue);
+            line-height: 1.4;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--pentecost-red);
+            transform: scale(1.2);
+        }
+
+        /* ========== SERVICE TIMES ========== */
+        .service-times {
+            background: var(--growth-green);
+            color: var(--reformation-white);
+            padding: 4rem 2rem;
+        }
+
+        .times-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .times-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .time-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .time-card h3 {
+            font-family: 'Tiempos Headline', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-card .time {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .address {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ========== STICKY CTA ========== */
+        .sticky-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+
+        .sticky-button {
+            background: var(--pentecost-red);
+            color: var(--reformation-white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .sticky-button:hover {
+            background: #9B2C2C;
+            transform: scale(1.05);
+            animation: none;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--lutheran-blue);
+            color: var(--reformation-white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--reformation-white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--feast-gold);
+            transform: translateY(-3px);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(197, 48, 48, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0); }
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--lutheran-blue);
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .series-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .series-image {
+                order: -1;
+            }
+
+            .times-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sticky-cta {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .sticky-button {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">St. John</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#new">New Here</a></li>
+                <li><a href="#worship">Worship</a></li>
+                <li><a href="#ministries">Ministries</a></li>
+                <li><a href="#sermons">Sermons</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#give" class="cta-button">Give</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>You Belong Here</h1>
+            <p>Building strong friends, families, and faith in Mansfield since 1989</p>
+            <div class="hero-buttons">
+                <a href="#visit" class="btn-primary">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Plan Your Visit
+                </a>
+                <a href="#live" class="btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Watch Live
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Paths -->
+    <section class="core-paths">
+        <h2 class="section-title">Take Your Next Step</h2>
+        <p class="section-subtitle">Wherever you are in your journey, there's a place for you here</p>
+        
+        <div class="paths-grid">
+            <div class="path-card" onclick="window.location.href='#new'">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=200&fit=crop" alt="Welcome team greeting visitors">
+                <div class="path-content">
+                    <div class="path-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3 class="path-title">I'm New</h3>
+                    <p class="path-description">What to expect, service times, and how to get connected</p>
+                    <a href="#new" class="path-link">
+                        Get Started <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="path-card" onclick="window.location.href='#sermons'">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=200&fit=crop" alt="Worship service">
+                <div class="path-content">
+                    <div class="path-icon"><i class="fas fa-video"></i></div>
+                    <h3 class="path-title">Watch & Listen</h3>
+                    <p class="path-description">Catch up on recent sermons and worship experiences</p>
+                    <a href="#sermons" class="path-link">
+                        View Sermons <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="path-card" onclick="window.location.href='#ministries'">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=200&fit=crop" alt="Small group gathering">
+                <div class="path-content">
+                    <div class="path-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="path-title">Get Connected</h3>
+                    <p class="path-description">Find community through ministries, small groups, and volunteering</p>
+                    <a href="#ministries" class="path-link">
+                        Explore Ministries <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Series -->
+    <section class="current-series">
+        <div class="series-container">
+            <div class="series-content">
+                <h2>Current Series: Unshakable Hope</h2>
+                <p>In a world full of uncertainty, discover the hope that never fails. Join us as we explore what it means to build your life on a foundation that can't be shaken.</p>
+                <a href="#latest-sermon" class="btn-primary">
+                    <i class="fas fa-play-circle"></i>
+                    Watch Latest Message
+                </a>
+            </div>
+            <div class="series-image">
+                <img src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=600&h=400&fit=crop" alt="Current sermon series graphic">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Real Stories, Real People</h2>
+        <p class="section-subtitle">See how God is moving in our community</p>
+        
+        <div class="testimonial-carousel">
+            <div class="testimonial active">
+                <p class="testimonial-text">"St. John became our family when we needed it most. The authentic community here helped us find our faith again."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop" alt="Sarah" class="author-avatar">
+                    <div>
+                        <strong>Sarah & Mike</strong>
+                        <div style="color: var(--text-light);">Members since 2021</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"The youth program has given our teenagers a place to belong and grow in their relationship with Jesus."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop" alt="David" class="author-avatar">
+                    <div>
+                        <strong>David Rodriguez</strong>
+                        <div style="color: var(--text-light);">Parent & Volunteer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Coming from another country, the Spanish ministry welcomed us with open arms and made us feel at home."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop" alt="Maria" class="author-avatar">
+                    <div>
+                        <strong>Maria Gonzalez</strong>
+                        <div style="color: var(--text-light);">Spanish Ministry</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+
+    <!-- Service Times -->
+    <section class="service-times" id="visit">
+        <div class="times-container">
+            <h2 class="section-title" style="color: white;">Join Us This Sunday</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Three services, one community</p>
+            
+            <div class="times-grid">
+                <div class="time-card">
+                    <h3>Classic Worship</h3>
+                    <p class="time">8:00 AM</p>
+                    <p style="margin-top: 0.5rem; opacity: 0.9;">Traditional liturgy & hymns</p>
+                </div>
+                <div class="time-card">
+                    <h3>Praise Worship</h3>
+                    <p class="time">9:30 AM</p>
+                    <p style="margin-top: 0.5rem; opacity: 0.9;">Contemporary music & small groups</p>
+                </div>
+                <div class="time-card">
+                    <h3>Praise Worship</h3>
+                    <p class="time">11:00 AM</p>
+                    <p style="margin-top: 0.5rem; opacity: 0.9;">Contemporary music & livestream</p>
+                </div>
+            </div>
+
+            <p class="address">
+                <i class="fas fa-map-marker-alt"></i>
+                1218 East Debbie Lane | Mansfield, TX
+            </p>
+            <p style="margin-top: 1rem;">
+                <a href="#directions" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-directions"></i>
+                    Get Directions
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta">
+        <a href="#visit" class="sticky-button">
+            <i class="fas fa-calendar-check"></i>
+            Plan Visit
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>St. John Lutheran Church</strong></p>
+            <p>Building strong friends, families, and faith since 1989</p>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">
+                &copy; 2024 St. John Lutheran Church. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Testimonial carousel
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            testimonials.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonials.length;
+            showSlide(currentSlide);
+        }, 6000);
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.path-card, .series-content, .section-title').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Add scroll padding for fixed nav
+        document.documentElement.style.scrollPaddingTop = '80px';
+    </script>
+</body>
+</html>
